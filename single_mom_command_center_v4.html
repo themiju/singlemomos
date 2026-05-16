@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single Mom Command Center</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --clay: #C9A097;
+    --clay-dark: #A87E75;
+    --clay-light: #E0C5BD;
+    --beige: #F4F1EA;
+    --beige-dark: #E8E3D8;
+    --warm-white: #FBF9F4;
+    --terracotta: #B97A65;
+    --sage: #9CAF88;
+    --mustard: #D4A574;
+    --text-dark: #3D2E2A;
+    --text-light: #7A6A65;
+    --border: #E0C5BD;
+    --success: #9CAF88;
+    --warning: #D4A574;
+    --danger: #B97A65;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, var(--beige) 0%, var(--clay-light) 100%);
+    min-height: 100vh;
+    padding: 16px;
+    color: var(--text-dark);
+}
+
+.container { max-width: 1200px; margin: 0 auto; }
+
+.header {
+    background: linear-gradient(135deg, var(--clay) 0%, var(--clay-dark) 100%);
+    color: var(--warm-white);
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(201, 160, 151, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.header h1 { font-size: 28px; font-weight: 700; }
+.header-subtitle { font-size: 13px; opacity: 0.95; margin-top: 4px; }
+.header-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+button {
+    background: var(--clay);
+    color: var(--warm-white);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(201, 160, 151, 0.4); }
+button:active { transform: translateY(0); }
+button.secondary { background: var(--mustard); }
+button.secondary:hover { background: #C49560; }
+button.tertiary { background: var(--sage); }
+button.tertiary:hover { background: #8AA078; }
+button.danger { background: var(--danger); }
+button.danger:hover { background: #A56856; }
+button.small { padding: 6px 12px; font-size: 12px; }
+
+.nav-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    background: var(--warm-white);
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(61, 46, 42, 0.05);
+}
+
+.nav-tabs button {
+    background: transparent;
+    color: var(--text-light);
+    border: 2px solid transparent;
+    padding: 10px 16px;
+    font-weight: 600;
+}
+
+.nav-tabs button.active {
+    background: linear-gradient(135deg, var(--clay) 0%, var(--clay-dark) 100%);
+    color: var(--warm-white);
+    border-color: var(--clay);
+}
+
+.section { display: none; animation: fadeIn 0.3s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.card {
+    background: var(--warm-white);
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    box-shadow: 0 2px 8px rgba(61, 46, 42, 0.05);
+    transition: all 0.2s ease;
+}
+
+.card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(61, 46, 42, 0.1); }
+
+.card h3 {
+    color: var(--clay-dark);
+    margin-bottom: 16px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-icon { font-size: 22px; }
+.form-group { margin-bottom: 14px; }
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 13px;
+}
+
+input[type="text"], input[type="date"], input[type="time"], input[type="number"],
+input[type="password"], input[type="email"], select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.2s ease;
+    background: var(--warm-white);
+    color: var(--text-dark);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--clay);
+    box-shadow: 0 0 0 3px rgba(201, 160, 151, 0.2);
+}
+
+textarea { resize: vertical; min-height: 80px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.task-item, .schedule-item, .expense-item, .child-card, .journal-entry {
+    background: linear-gradient(135deg, var(--beige) 0%, var(--warm-white) 100%);
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--clay);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.task-item:hover { background: linear-gradient(135deg, var(--clay-light) 0%, var(--beige) 100%); transform: translateX(2px); }
+.task-item.completed { opacity: 0.6; border-left-color: var(--sage); }
+.task-item.completed .task-text { text-decoration: line-through; color: var(--text-light); }
+.task-text { flex: 1; font-size: 14px; font-weight: 500; }
+.task-meta { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+.task-actions { display: flex; gap: 8px; margin-left: 12px; }
+.emoji { font-size: 20px; margin-right: 6px; }
+
+.stat-box {
+    background: linear-gradient(135deg, var(--clay) 0%, var(--clay-dark) 100%);
+    color: var(--warm-white);
+    padding: 16px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.stat-box .number { font-size: 28px; font-weight: 700; margin: 8px 0; line-height: 1; }
+.stat-box .label { font-size: 12px; opacity: 0.9; }
+
+.child-info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+.child-info-item {
+    background: var(--warm-white);
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 3px solid var(--mustard);
+    font-size: 12px;
+}
+
+.child-info-item label { color: var(--text-light); font-size: 11px; margin-bottom: 4px; display: block; }
+.child-info-item div { font-weight: 600; color: var(--text-dark); }
+
+.empty-state { text-align: center; padding: 32px 16px; color: var(--text-light); }
+.empty-state-emoji { font-size: 48px; margin-bottom: 12px; }
+
+.warning-message {
+    background: linear-gradient(135deg, #F4E4D4 0%, #EDD9C5 100%);
+    color: #6B4E3D;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--mustard);
+    font-size: 13px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(61, 46, 42, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease;
+    padding: 16px;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+    background: var(--warm-white);
+    padding: 28px;
+    border-radius: 16px;
+    max-width: 520px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(61, 46, 42, 0.3);
+    border: 2px solid var(--border);
+}
+
+.modal-content h2 { color: var(--clay-dark); margin-bottom: 20px; font-size: 20px; }
+.modal-footer { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; flex-wrap: wrap; }
+
+.skin-tone-selector { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+
+.skin-tone-option {
+    font-size: 28px;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    background: var(--beige);
+}
+
+.skin-tone-option:hover { background: var(--clay-light); }
+.skin-tone-option.selected { border-color: var(--clay); background: var(--clay-light); }
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.mood-option {
+    padding: 16px 10px;
+    background: var(--beige);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mood-option:hover { background: var(--clay-light); transform: translateY(-2px); }
+.mood-option.selected { background: var(--clay); color: var(--warm-white); border-color: var(--clay-dark); }
+.mood-option .mood-emoji { font-size: 32px; display: block; margin-bottom: 6px; }
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.status-option {
+    padding: 16px 10px;
+    background: var(--beige);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-option:hover { transform: translateY(-2px); }
+.status-option.selected-good { background: var(--sage); color: var(--warm-white); border-color: #8AA078; }
+.status-option.selected-bad { background: var(--danger); color: var(--warm-white); border-color: #A56856; }
+.status-option.selected-help { background: var(--mustard); color: var(--warm-white); border-color: #C49560; }
+.status-option .status-emoji { font-size: 32px; display: block; margin-bottom: 6px; }
+
+.journal-entry { flex-direction: column; align-items: flex-start; gap: 8px; }
+.journal-entry-header { display: flex; justify-content: space-between; width: 100%; align-items: center; }
+.journal-entry-content { width: 100%; font-size: 13px; color: var(--text-dark); line-height: 1.6; white-space: pre-wrap; }
+
+.schedule-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 16px; }
+.day-header { text-align: center; font-weight: 700; color: var(--clay-dark); padding: 8px 4px; font-size: 12px; }
+
+.day-cell {
+    aspect-ratio: 1;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-size: 11px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--warm-white);
+    font-weight: 600;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.day-cell:hover { border-color: var(--clay); transform: scale(1.05); }
+.day-cell.has-events { border-left: 3px solid var(--clay); background: linear-gradient(135deg, var(--clay-light) 0%, var(--beige) 100%); }
+.day-cell.has-coparent { border-left: 3px solid var(--mustard); background: linear-gradient(135deg, #F4E4D4 0%, var(--beige) 100%); }
+.day-cell.is-today { box-shadow: 0 0 0 2px var(--clay-dark) inset; }
+.day-cell .day-num { font-size: 14px; font-weight: 700; }
+.day-cell .event-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--clay-dark); margin: 1px; }
+.day-cell .event-count { font-size: 9px; color: var(--text-light); margin-top: 2px; }
+.day-cell .empty-slot { background: var(--beige-dark); cursor: default; }
+
+.event-list { margin-top: 16px; }
+.event-item {
+    background: var(--beige);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 4px solid var(--clay);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.event-item.shared { border-left-color: var(--mustard); background: linear-gradient(135deg, #F4E4D4 0%, var(--beige) 100%); }
+.event-badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 600; background: var(--mustard); color: var(--warm-white); margin-left: 6px; }
+
+.data-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--warm-white);
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    border: 2px solid var(--border);
+}
+
+.calendar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding: 12px;
+    background: var(--beige);
+    border-radius: 10px;
+    border-left: 4px solid var(--mustard);
+}
+
+.dialog-content-good {
+    background: linear-gradient(135deg, #E8F0DD 0%, #D5E0C5 100%);
+    border-left: 4px solid var(--sage);
+}
+
+.dialog-content-bad {
+    background: linear-gradient(135deg, #F4E4D4 0%, #EDD9C5 100%);
+    border-left: 4px solid var(--danger);
+}
+
+.dialog-content-help {
+    background: linear-gradient(135deg, #FFF3E0 0%, #FFE8CC 100%);
+    border-left: 4px solid var(--mustard);
+}
+
+.external-link-button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-top: 12px;
+    transition: all 0.2s ease;
+    color: var(--warm-white);
+}
+
+.external-link-button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.external-link-button.coach { background: linear-gradient(135deg, var(--danger) 0%, #A56856 100%); }
+.external-link-button.therapy { background: linear-gradient(135deg, var(--mustard) 0%, #C49560 100%); }
+
+#dataImport { display: none; }
+
+@media (max-width: 768px) {
+    .header { flex-direction: column; align-items: flex-start; }
+    .header-actions { width: 100%; }
+    .form-row { grid-template-columns: 1fr; }
+    .child-info { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    .modal-content { width: 95%; padding: 20px; }
+    .status-grid { grid-template-columns: 1fr; }
+    .day-cell { font-size: 10px; }
+    .day-cell .day-num { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1>💜 Single Mom Command Center</h1>
+            <div class="header-subtitle">Your life, organized. Your data, yours.</div>
+        </div>
+        <div class="header-actions">
+            <button class="secondary" onclick="downloadData()">💾 Export Data</button>
+            <button class="tertiary" onclick="document.getElementById('dataImport').click()">📥 Import Data</button>
+            <input type="file" id="dataImport" accept=".json" onchange="uploadData(event)">
+            <button class="small" onclick="openModal('settingsModal')">⚙️ Settings</button>
+        </div>
+    </div>
+
+    <div class="data-controls">
+        <span style="font-size: 13px; color: var(--text-light);">
+            💾 Your data is yours: <strong>Export anytime</strong> (saves as JSON) • <strong>Import anytime</strong> (restore from backup)
+        </span>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="nav-btn active" data-section="dashboard">🎯 Dashboard</button>
+        <button class="nav-btn" data-section="momhealth">💆 Mom's Health</button>
+        <button class="nav-btn" data-section="tasks">✅ Tasks</button>
+        <button class="nav-btn" data-section="schedule">📅 Personal Calendar</button>
+        <button class="nav-btn" data-section="children">👶 Children</button>
+        <button class="nav-btn" data-section="expenses">💰 Expenses</button>
+        <button class="nav-btn" data-section="coparenting">🤝 Coparenting Schedule</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section active">
+        <div class="grid">
+            <div class="card">
+                <h3><span class="emoji">☀️</span>Today's Wins</h3>
+                <div id="dashboardWins"></div>
+            </div>
+            <div class="card">
+                <h3><span class="emoji">📈</span>Quick Stats</h3>
+                <div id="dashboardStats"></div>
+            </div>
+            <div class="card">
+                <h3><span id="dashboardFamilyEmoji" class="emoji">👨‍👩‍👧‍👦</span>Your Family</h3>
+                <div id="dashboardFamily"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOM'S HEALTH -->
+    <section id="momhealth" class="section">
+        <div class="grid">
+            <div class="card">
+                <h3><span id="momEmoji" class="emoji">🙍🏼‍♀️</span>How Are You Today?</h3>
+                <div class="form-group">
+                    <label>Your Avatar Skin Tone</label>
+                    <div class="skin-tone-selector" id="momSkinSelector">
+                        <span class="skin-tone-option" data-tone="🙍🏼‍♀️" onclick="setMomSkin('🙍🏼‍♀️')">🙍🏼‍♀️</span>
+                        <span class="skin-tone-option" data-tone="🙍🏽‍♀️" onclick="setMomSkin('🙍🏽‍♀️')">🙍🏽‍♀️</span>
+                        <span class="skin-tone-option" data-tone="🙍🏾‍♀️" onclick="setMomSkin('🙍🏾‍♀️')">🙍🏾‍♀️</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>How's your mood?</label>
+                    <div class="mood-grid">
+                        <div class="mood-option" data-mood="amazing" onclick="setMood('amazing')">
+                            <span class="mood-emoji">🤩</span>Amazing
+                        </div>
+                        <div class="mood-option" data-mood="good" onclick="setMood('good')">
+                            <span class="mood-emoji">😊</span>Good
+                        </div>
+                        <div class="mood-option" data-mood="okay" onclick="setMood('okay')">
+                            <span class="mood-emoji">🙂</span>Okay
+                        </div>
+                        <div class="mood-option" data-mood="tired" onclick="setMood('tired')">
+                            <span class="mood-emoji">😩</span>Tired
+                        </div>
+                        <div class="mood-option" data-mood="sad" onclick="setMood('sad')">
+                            <span class="mood-emoji">😔</span>Sad
+                        </div>
+                        <div class="mood-option" data-mood="overwhelmed" onclick="setMood('overwhelmed')">
+                            <span class="mood-emoji">😵</span>Overwhelmed
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>How's everything working? (Click for support)</label>
+                    <div class="status-grid">
+                        <div class="status-option" data-status="good" onclick="handleStatusClick('good')">
+                            <span class="status-emoji">✨</span>Good
+                        </div>
+                        <div class="status-option" data-status="bad" onclick="handleStatusClick('bad')">
+                            <span class="status-emoji">⚠️</span>Bad
+                        </div>
+                        <div class="status-option" data-status="help" onclick="handleStatusClick('help')">
+                            <span class="status-emoji">🆘</span>Need Help
+                        </div>
+                    </div>
+                </div>
+                <button onclick="saveMoodEntry()">💾 Save Today's Check-In</button>
+            </div>
+
+            <div class="card">
+                <h3><span class="emoji">🧠</span>Brain Dump</h3>
+                <p style="font-size: 13px; color: var(--text-light); margin-bottom: 12px;">
+                    Get it all out of your head. Worries, thoughts, joys, frustrations—anything.
+                </p>
+                <div class="form-group">
+                    <textarea id="brainDumpText" placeholder="What's on your mind?" style="min-height: 150px;"></textarea>
+                </div>
+                <button onclick="saveBrainDump()">💾 Save to Journal</button>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+            <h3><span class="emoji">📖</span>Your Journal History</h3>
+            <div id="journalHistory"></div>
+        </div>
+    </section>
+
+    <!-- TASKS -->
+    <section id="tasks" class="section">
+        <div class="grid">
+            <div class="card">
+                <h3><span class="emoji">➕</span>Add Task</h3>
+                <form onsubmit="addTask(event)">
+                    <div class="form-group">
+                        <label>What do you need to do?</label>
+                        <input type="text" id="taskName" placeholder="e.g., Buy school supplies" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="taskCategory" required>
+                                <option value="">Pick one</option>
+                                <option value="Work">💼 Work</option>
+                                <option value="Kids">👶 Kids</option>
+                                <option value="Household">🏠 Household</option>
+                                <option value="Personal">✨ Personal</option>
+                                <option value="Errands">🛒 Errands</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Due Date</label>
+                            <input type="date" id="taskDue">
+                        </div>
+                    </div>
+                    <button type="submit">✨ Add Task</button>
+                </form>
+            </div>
+            <div class="card" style="grid-column: span 2;">
+                <h3><span class="emoji">📋</span>Your Tasks</h3>
+                <div id="taskBoard"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONAL CALENDAR -->
+    <section id="schedule" class="section">
+        <div class="card">
+            <h3><span class="emoji">📅</span>Personal Calendar</h3>
+            <p style="font-size: 13px; color: var(--text-light); margin-bottom: 16px;">
+                Click any day to add events. This is your private calendar.
+            </p>
+            
+            <div class="calendar-actions">
+                <button class="secondary small" onclick="exportToICal('personal')">📤 Export to Google/Apple Calendar</button>
+                <span style="font-size: 12px; color: var(--text-light); align-self: center;">
+                    Download .ics file • Compatible with Google Calendar, Apple iCal, Outlook
+                </span>
+            </div>
+            
+            <div class="form-group">
+                <label>Month</label>
+                <input type="month" id="monthPicker" onchange="updateScheduleView()">
+            </div>
+            <div id="scheduleView"></div>
+        </div>
+    </section>
+
+    <!-- CHILDREN -->
+    <section id="children" class="section">
+        <div class="card">
+            <h3><span class="emoji">👶</span>Your Children</h3>
+            <button onclick="openModal('childModal')" style="margin-bottom: 16px;">➕ Add Child</button>
+            <div id="childrenView"></div>
+        </div>
+    </section>
+
+    <!-- EXPENSES -->
+    <section id="expenses" class="section">
+        <div class="grid">
+            <div class="card">
+                <h3><span class="emoji">➕</span>Log Expense</h3>
+                <form onsubmit="addExpense(event)">
+                    <div class="form-group">
+                        <label>What did you spend?</label>
+                        <input type="text" id="expenseDesc" placeholder="e.g., Child support payment" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" id="expenseAmount" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Type</label>
+                            <select id="expenseType" required>
+                                <option value="">Pick one</option>
+                                <option value="Child Support">💸 Child Support</option>
+                                <option value="Shared">🤝 Shared Expense</option>
+                                <option value="Personal">✨ Personal</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="expenseDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Child</label>
+                            <select id="expenseChild"></select>
+                        </div>
+                    </div>
+                    <button type="submit">💾 Log Expense</button>
+                </form>
+            </div>
+            <div class="card" style="grid-column: span 2;">
+                <h3><span class="emoji">💰</span>Spending Summary</h3>
+                <div id="expenseSummary"></div>
+                <h3 style="margin-top: 20px;"><span class="emoji">📊</span>All Expenses</h3>
+                <div id="expensesList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COPARENTING SCHEDULE -->
+    <section id="coparenting" class="section">
+        <div class="card">
+            <h3><span class="emoji">🤝</span>Coparenting Schedule</h3>
+            <div class="warning-message">
+                🔒 <strong>Your Privacy is Protected</strong> — This calendar is shared with your coparent (read-only via passcode). Your Personal Calendar, Mom's Health, Tasks, and Settings remain 100% private. Coparent cannot access or modify your private data.
+            </div>
+            
+            <div class="calendar-actions">
+                <button class="secondary small" onclick="exportToICal('coparenting')">📤 Export to Google/Apple Calendar</button>
+                <span style="font-size: 12px; color: var(--text-light); align-self: center;">
+                    Only Coparenting events export. Your private data stays private.
+                </span>
+            </div>
+            
+            <button onclick="openModal('coparentingModal')" style="margin-bottom: 16px;">🔐 Create Coparenting Access</button>
+            
+            <p style="font-size: 13px; color: var(--text-light); margin-bottom: 12px;">
+                Click any day to add coparenting events (custody exchanges, kid's activities, doctor appointments, etc.)
+            </p>
+            
+            <div class="form-group">
+                <label>Month</label>
+                <input type="month" id="coparentMonthPicker" onchange="updateCoparentingView()">
+            </div>
+            <div id="coparentingSchedule"></div>
+            
+            <h4 style="color: var(--clay-dark); margin-top: 20px; margin-bottom: 12px; font-size: 16px;">💰 Shared Expenses</h4>
+            <div id="coparentingExpenses"></div>
+        </div>
+    </section>
+</div>
+
+<!-- STATUS DIALOGS -->
+
+<!-- Good Status Dialog -->
+<div id="goodStatusModal" class="modal">
+    <div class="modal-content dialog-content-good">
+        <h2>🎉 YAY! 🎉</h2>
+        <p style="font-size: 16px; line-height: 1.6; color: var(--text-dark); margin-bottom: 16px;">
+            So glad you're feeling good. <strong>So much to be grateful for.</strong> 💜
+        </p>
+        <p style="font-size: 14px; color: var(--text-light); margin-bottom: 16px;">
+            Take a moment to capture this feeling. Record those joyous moments below so you can revisit them on harder days.
+        </p>
+        <div class="form-group">
+            <label>What's bringing you joy today? (optional)</label>
+            <textarea id="joyfulMoment" placeholder="A small win, a kid's smile, a moment of peace..." style="min-height: 100px;"></textarea>
+        </div>
+        <div class="modal-footer">
+            <button class="tertiary" onclick="closeModal('goodStatusModal')">Close</button>
+            <button onclick="saveJoyfulMoment()">💜 Save This Moment</button>
+        </div>
+    </div>
+</div>
+
+<!-- Bad Status Dialog -->
+<div id="badStatusModal" class="modal">
+    <div class="modal-content dialog-content-bad">
+        <h2>💗 We See You</h2>
+        <p style="font-size: 16px; line-height: 1.6; color: var(--text-dark); margin-bottom: 16px;">
+            Hard days happen. You don't have to figure it all out alone.
+        </p>
+        <p style="font-size: 14px; color: var(--text-light); margin-bottom: 16px;">
+            Consider booking a session with a <strong>Certified Emotional Habit Change Coach</strong> who specializes in helping moms release their mental load.
+        </p>
+        <a href="https://yournextsteppdfguide.store/products/book-a-mental-load-release?utm_source=copyToPasteBoard&utm_medium=product-links&utm_content=web" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="external-link-button coach">
+            📞 Book a Mental Load Release Session
+        </a>
+        <p style="font-size: 12px; color: var(--text-light); margin-top: 12px; text-align: center;">
+            Opens in a new tab
+        </p>
+        <div class="modal-footer">
+            <button class="tertiary" onclick="closeModal('badStatusModal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Need Help Status Dialog -->
+<div id="helpStatusModal" class="modal">
+    <div class="modal-content dialog-content-help">
+        <h2>🆘 Immediate Support</h2>
+        <p style="font-size: 16px; line-height: 1.6; color: var(--text-dark); margin-bottom: 16px;">
+            <strong>You deserve support right now.</strong> Don't wait.
+        </p>
+        <p style="font-size: 14px; color: var(--text-light); margin-bottom: 16px;">
+            Access immediate online mental health support from licensed therapists. Affordable options available.
+        </p>
+        <a href="https://www.forbes.com/health/l/best-online-therapy/?kh1=Most%20Affordable%20Online%20Counseling%20Services%20Of%20%5Byear%5D&utm_source=google&utm_medium=cpc&utm_campaign=21282871413&accountid=7457773791&utm_content=168036615291&utm_term=kwd-312423290&network=g&device=c&placement=&location_physical=9026803&device_model=&creative=699511153874&gad_source=1&gad_campaignid=21282871413&gbraid=0AAAAAoKcYX0TZjW4GpsTKYZx2X9yZjz9W&gclid=CjwKCAjwq6DQBhBVEiwA4ZD5XFz8pHxNq8wcjKqrL8dktOF-HL-nFCbH-9THWrTaEsJEal_TUMy2mRoCF-MQAvD_BwE"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="external-link-button therapy">
+            💗 Get Mental Health Support Now
+        </a>
+        <p style="font-size: 12px; color: var(--text-light); margin-top: 12px; text-align: center;">
+            Opens in a new tab
+        </p>
+        <div class="warning-message" style="margin-top: 16px;">
+            <strong>🚨 If you're in crisis:</strong> Call or text <strong>988</strong> (Suicide & Crisis Lifeline) — available 24/7, free, and confidential.
+        </div>
+        <div class="modal-footer">
+            <button class="tertiary" onclick="closeModal('helpStatusModal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- CALENDAR EVENT MODAL (Personal) -->
+<div id="eventModal" class="modal">
+    <div class="modal-content">
+        <h2 id="eventModalTitle">📅 Add Event</h2>
+        <p id="eventModalDate" style="font-size: 13px; color: var(--text-light); margin-bottom: 16px;"></p>
+        
+        <div id="existingEventsList"></div>
+        
+        <h3 style="font-size: 14px; color: var(--clay-dark); margin-top: 20px; margin-bottom: 12px;">➕ Add New Event</h3>
+        <form onsubmit="addCalendarEvent(event)">
+            <input type="hidden" id="eventDate">
+            <input type="hidden" id="eventCalendarType">
+            <div class="form-group">
+                <label>Event Title</label>
+                <input type="text" id="eventTitle" placeholder="e.g., Doctor appointment, Soccer practice" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Time (optional)</label>
+                    <input type="time" id="eventTime">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="eventCategory">
+                        <option value="general">📌 General</option>
+                        <option value="kids">👶 Kids</option>
+                        <option value="work">💼 Work</option>
+                        <option value="health">💊 Health</option>
+                        <option value="custody">🤝 Custody</option>
+                        <option value="activity">⚽ Activity</option>
+                        <option value="appointment">📍 Appointment</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Notes (optional)</label>
+                <textarea id="eventNotes" placeholder="Additional details..."></textarea>
+            </div>
+            <div class="form-group" id="shareCheckboxGroup">
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" id="eventShareWithCoparent" style="width: auto; margin: 0;">
+                    <span>🤝 Also add to Coparenting Schedule (share with coparent)</span>
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="danger" onclick="closeModal('eventModal')">Cancel</button>
+                <button type="submit">✨ Add Event</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- CHILD MODAL -->
+<div id="childModal" class="modal">
+    <div class="modal-content">
+        <h2>👶 Add Child</h2>
+        <form onsubmit="addChild(event)">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="childName" placeholder="e.g., Emma" required>
+            </div>
+            <div class="form-group">
+                <label>Skin Tone (for their emoji)</label>
+                <div class="skin-tone-selector" id="childSkinSelector">
+                    <span class="skin-tone-option" data-tone="👶🏼" onclick="setChildSkin('👶🏼')">👶🏼</span>
+                    <span class="skin-tone-option" data-tone="👶🏽" onclick="setChildSkin('👶🏽')">👶🏽</span>
+                    <span class="skin-tone-option" data-tone="👶🏾" onclick="setChildSkin('👶🏾')">👶🏾</span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="childAge" min="0" max="25">
+                </div>
+                <div class="form-group">
+                    <label>Birthday</label>
+                    <input type="date" id="childBirthday">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>School/Grade</label>
+                <input type="text" id="childSchool" placeholder="e.g., 3rd Grade, Riverside Elementary">
+            </div>
+            <div class="form-group">
+                <label>Allergies/Medical Notes</label>
+                <textarea id="childMedical" placeholder="e.g., Nut allergy, uses inhaler..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="danger" onclick="closeModal('childModal')">Cancel</button>
+                <button type="submit">✨ Save Child</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- COPARENTING MODAL -->
+<div id="coparentingModal" class="modal">
+    <div class="modal-content">
+        <h2>🔐 Coparenting Access</h2>
+        <p style="font-size: 13px; color: var(--text-light); margin-bottom: 16px;">
+            Create a passcode to let your coparent view the shared schedule and expenses. They cannot see your private tasks, personal calendar, or settings.
+        </p>
+        <form onsubmit="generateCoparentingLink(event)">
+            <div class="form-group">
+                <label>Coparent's Name</label>
+                <input type="text" id="coparentName" placeholder="e.g., James" required>
+            </div>
+            <div class="form-group">
+                <label>Create Passcode (4-6 digits)</label>
+                <input type="password" id="coparentPasscode" placeholder="e.g., 1234" pattern="[0-9]{4,6}" required>
+            </div>
+            <div class="form-group">
+                <label>Confirm Passcode</label>
+                <input type="password" id="coparentPasscodeConfirm" placeholder="Confirm" required>
+            </div>
+            <div id="coparentMessage" style="margin-bottom: 16px; padding: 12px; background: #E8F0DD; border-radius: 8px; display: none; border-left: 4px solid var(--sage);"></div>
+            <div class="modal-footer">
+                <button type="button" class="danger" onclick="closeModal('coparentingModal')">Cancel</button>
+                <button type="submit">✨ Create Access</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div id="settingsModal" class="modal">
+    <div class="modal-content">
+        <h2>⚙️ Settings</h2>
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="userName" placeholder="Your name">
+        </div>
+        <div class="form-group">
+            <label>Your Email</label>
+            <input type="email" id="userEmail" placeholder="your@email.com">
+        </div>
+        <div style="margin-top: 24px; padding-top: 24px; border-top: 2px solid var(--border);">
+            <h3 style="color: var(--clay-dark); margin-bottom: 12px; font-size: 14px;">📤 Calendar Sync</h3>
+            <p style="font-size: 12px; color: var(--text-light); margin-bottom: 12px;">
+                Export your calendars as .ics files compatible with Google Calendar, Apple iCal, and Outlook. Your data stays private — no API connection required.
+            </p>
+            <button class="secondary small" onclick="exportToICal('personal'); closeModal('settingsModal');">📅 Export Personal Calendar</button>
+            <button class="secondary small" onclick="exportToICal('coparenting'); closeModal('settingsModal');" style="margin-top: 8px;">🤝 Export Coparenting Calendar</button>
+        </div>
+        <div style="margin-top: 24px; padding-top: 24px; border-top: 2px solid var(--border);">
+            <h3 style="color: var(--danger); margin-bottom: 12px; font-size: 14px;">⚠️ Danger Zone</h3>
+            <button class="danger" onclick="if(confirm('This will delete ALL data. Export first! Continue?')) { clearAllData(); }">🗑️ Delete All Data</button>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="tertiary" onclick="closeModal('settingsModal')">Close</button>
+            <button onclick="saveSettings(); closeModal('settingsModal');">💾 Save</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const DATA_KEY = 'singleMomData';
+let selectedMood = null;
+let selectedStatus = null;
+let selectedChildSkin = '👶🏼';
+
+function getData() {
+    const data = localStorage.getItem(DATA_KEY);
+    return data ? JSON.parse(data) : initializeData();
+}
+
+function initializeData() {
+    const newData = {
+        user: { name: 'Mom', email: '', skinTone: '🙍🏼‍♀️' },
+        children: [],
+        tasks: [],
+        expenses: [],
+        coparenting: { name: '', passcode: '', enabled: false },
+        momHealth: { entries: [], journal: [], joyfulMoments: [] },
+        calendarEvents: { personal: [], coparenting: [] }
+    };
+    saveData(newData);
+    return newData;
+}
+
+function saveData(data) {
+    localStorage.setItem(DATA_KEY, JSON.stringify(data));
+    updateAllViews();
+}
+
+// ============ DOWNLOAD/UPLOAD ============
+
+function downloadData() {
+    const data = getData();
+    const timestamp = new Date().toISOString().split('T')[0];
+    const filename = `single-mom-backup-${timestamp}.json`;
+    const dataStr = JSON.stringify(data, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(url);
+    alert(`✅ Backup saved! File: ${filename}`);
+}
+
+function uploadData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const importedData = JSON.parse(e.target.result);
+            if (!importedData.user || !Array.isArray(importedData.children)) {
+                throw new Error('Invalid backup file format');
+            }
+            if (!importedData.momHealth) importedData.momHealth = { entries: [], journal: [], joyfulMoments: [] };
+            if (!importedData.calendarEvents) importedData.calendarEvents = { personal: [], coparenting: [] };
+            localStorage.setItem(DATA_KEY, JSON.stringify(importedData));
+            alert('✅ Data restored successfully!');
+            location.reload();
+        } catch (err) {
+            alert('❌ Error importing data: ' + err.message);
+        }
+    };
+    reader.readAsText(file);
+    document.getElementById('dataImport').value = '';
+}
+
+// ============ MODALS ============
+
+function openModal(modalId) { document.getElementById(modalId).classList.add('active'); }
+function closeModal(modalId) { document.getElementById(modalId).classList.remove('active'); }
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) event.target.classList.remove('active');
+};
+
+// ============ NAVIGATION ============
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const sectionId = this.getAttribute('data-section');
+        showSection(sectionId);
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+    updateAllViews();
+}
+
+// ============ MOM'S HEALTH ============
+
+function setMomSkin(tone) {
+    const data = getData();
+    data.user.skinTone = tone;
+    saveData(data);
+    document.querySelectorAll('#momSkinSelector .skin-tone-option').forEach(el => {
+        el.classList.toggle('selected', el.getAttribute('data-tone') === tone);
+    });
+    document.getElementById('momEmoji').textContent = tone;
+}
+
+function setChildSkin(tone) {
+    selectedChildSkin = tone;
+    document.querySelectorAll('#childSkinSelector .skin-tone-option').forEach(el => {
+        el.classList.toggle('selected', el.getAttribute('data-tone') === tone);
+    });
+}
+
+function setMood(mood) {
+    selectedMood = mood;
+    document.querySelectorAll('.mood-option').forEach(el => {
+        el.classList.toggle('selected', el.getAttribute('data-mood') === mood);
+    });
+}
+
+// NEW: Handle status click with dialog
+function handleStatusClick(status) {
+    selectedStatus = status;
+    document.querySelectorAll('.status-option').forEach(el => {
+        el.classList.remove('selected-good', 'selected-bad', 'selected-help');
+        if (el.getAttribute('data-status') === status) {
+            el.classList.add(`selected-${status}`);
+        }
+    });
+    
+    // Open appropriate dialog
+    if (status === 'good') {
+        openModal('goodStatusModal');
+    } else if (status === 'bad') {
+        openModal('badStatusModal');
+    } else if (status === 'help') {
+        openModal('helpStatusModal');
+    }
+}
+
+function saveJoyfulMoment() {
+    const text = document.getElementById('joyfulMoment').value.trim();
+    if (text) {
+        const data = getData();
+        if (!data.momHealth.joyfulMoments) data.momHealth.joyfulMoments = [];
+        data.momHealth.joyfulMoments.push({
+            id: Date.now().toString(),
+            text: text,
+            date: new Date().toISOString().split('T')[0],
+            timestamp: new Date().toISOString()
+        });
+        saveData(data);
+        document.getElementById('joyfulMoment').value = '';
+        alert('💜 Your joyful moment is saved!');
+    }
+    closeModal('goodStatusModal');
+}
+
+function saveMoodEntry() {
+    if (!selectedMood || !selectedStatus) {
+        alert('Please select both a mood and a status before saving.');
+        return;
+    }
+    const data = getData();
+    if (!data.momHealth) data.momHealth = { entries: [], journal: [], joyfulMoments: [] };
+    
+    const entry = {
+        id: Date.now().toString(),
+        type: 'check-in',
+        date: new Date().toISOString().split('T')[0],
+        mood: selectedMood,
+        status: selectedStatus,
+        timestamp: new Date().toISOString()
+    };
+    
+    data.momHealth.entries.push(entry);
+    saveData(data);
+    
+    selectedMood = null;
+    selectedStatus = null;
+    document.querySelectorAll('.mood-option').forEach(el => el.classList.remove('selected'));
+    document.querySelectorAll('.status-option').forEach(el => el.classList.remove('selected-good', 'selected-bad', 'selected-help'));
+    
+    alert('💜 Your check-in is saved!');
+    updateJournalHistory();
+}
+
+function saveBrainDump() {
+    const text = document.getElementById('brainDumpText').value.trim();
+    if (!text) {
+        alert('Write something first!');
+        return;
+    }
+    
+    const data = getData();
+    if (!data.momHealth) data.momHealth = { entries: [], journal: [], joyfulMoments: [] };
+    
+    const entry = {
+        id: Date.now().toString(),
+        type: 'journal',
+        date: new Date().toISOString().split('T')[0],
+        text: text,
+        timestamp: new Date().toISOString()
+    };
+    
+    data.momHealth.journal.push(entry);
+    saveData(data);
+    document.getElementById('brainDumpText').value = '';
+    alert('🧠 Brain dump saved!');
+    updateJournalHistory();
+}
+
+function deleteJournalEntry(id, type) {
+    if (!confirm('Delete this entry?')) return;
+    const data = getData();
+    if (type === 'journal') {
+        data.momHealth.journal = data.momHealth.journal.filter(e => e.id !== id);
+    } else if (type === 'joyful') {
+        data.momHealth.joyfulMoments = data.momHealth.joyfulMoments.filter(e => e.id !== id);
+    } else {
+        data.momHealth.entries = data.momHealth.entries.filter(e => e.id !== id);
+    }
+    saveData(data);
+    updateJournalHistory();
+}
+
+function updateJournalHistory() {
+    const data = getData();
+    if (!data.momHealth) data.momHealth = { entries: [], journal: [], joyfulMoments: [] };
+    if (!data.momHealth.joyfulMoments) data.momHealth.joyfulMoments = [];
+    
+    const moodEmojis = { 'amazing': '🤩', 'good': '😊', 'okay': '🙂', 'tired': '😩', 'sad': '😔', 'overwhelmed': '😵' };
+    const statusEmojis = { 'good': '✨ Good', 'bad': '⚠️ Bad', 'help': '🆘 Need Help' };
+    
+    const allEntries = [
+        ...data.momHealth.entries.map(e => ({...e, _type: 'check-in'})),
+        ...data.momHealth.journal.map(e => ({...e, _type: 'journal'})),
+        ...data.momHealth.joyfulMoments.map(e => ({...e, _type: 'joyful'}))
+    ].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    
+    let html = '';
+    if (allEntries.length === 0) {
+        html = '<div class="empty-state"><div class="empty-state-emoji">📖</div><p>Your journal is empty. Start by doing a check-in or brain dump above!</p></div>';
+    } else {
+        allEntries.forEach(entry => {
+            if (entry._type === 'check-in') {
+                html += `
+                    <div class="journal-entry">
+                        <div class="journal-entry-header">
+                            <div>
+                                <strong>💆 Daily Check-In</strong>
+                                <div class="task-meta">📅 ${new Date(entry.date).toLocaleDateString()} • ${new Date(entry.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                            </div>
+                            <button class="danger small" onclick="deleteJournalEntry('${entry.id}', 'check-in')">🗑️</button>
+                        </div>
+                        <div class="journal-entry-content">
+                            <strong>Mood:</strong> ${moodEmojis[entry.mood]} ${entry.mood.charAt(0).toUpperCase() + entry.mood.slice(1)}<br>
+                            <strong>Status:</strong> ${statusEmojis[entry.status]}
+                        </div>
+                    </div>
+                `;
+            } else if (entry._type === 'joyful') {
+                html += `
+                    <div class="journal-entry" style="border-left-color: var(--sage); background: linear-gradient(135deg, #E8F0DD 0%, var(--warm-white) 100%);">
+                        <div class="journal-entry-header">
+                            <div>
+                                <strong>💜 Joyful Moment</strong>
+                                <div class="task-meta">📅 ${new Date(entry.date).toLocaleDateString()} • ${new Date(entry.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                            </div>
+                            <button class="danger small" onclick="deleteJournalEntry('${entry.id}', 'joyful')">🗑️</button>
+                        </div>
+                        <div class="journal-entry-content">${entry.text}</div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="journal-entry">
+                        <div class="journal-entry-header">
+                            <div>
+                                <strong>🧠 Brain Dump</strong>
+                                <div class="task-meta">📅 ${new Date(entry.date).toLocaleDateString()} • ${new Date(entry.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                            </div>
+                            <button class="danger small" onclick="deleteJournalEntry('${entry.id}', 'journal')">🗑️</button>
+                        </div>
+                        <div class="journal-entry-content">${entry.text}</div>
+                    </div>
+                `;
+            }
+        });
+    }
+    document.getElementById('journalHistory').innerHTML = html;
+}
+
+function loadMomSkinTone() {
+    const data = getData();
+    const tone = data.user.skinTone || '🙍🏼‍♀️';
+    document.getElementById('momEmoji').textContent = tone;
+    document.querySelectorAll('#momSkinSelector .skin-tone-option').forEach(el => {
+        el.classList.toggle('selected', el.getAttribute('data-tone') === tone);
+    });
+}
+
+// ============ CALENDAR EVENTS (Personal & Coparenting) ============
+
+function openEventModal(dateStr, calendarType) {
+    document.getElementById('eventDate').value = dateStr;
+    document.getElementById('eventCalendarType').value = calendarType;
+    document.getElementById('eventTitle').value = '';
+    document.getElementById('eventTime').value = '';
+    document.getElementById('eventNotes').value = '';
+    document.getElementById('eventCategory').value = 'general';
+    document.getElementById('eventShareWithCoparent').checked = false;
+    
+    const formattedDate = new Date(dateStr + 'T00:00:00').toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+    
+    const isCoparent = calendarType === 'coparenting';
+    document.getElementById('eventModalTitle').textContent = isCoparent ? '🤝 Add Coparenting Event' : '📅 Add Personal Event';
+    document.getElementById('eventModalDate').textContent = formattedDate;
+    
+    // Hide share checkbox if already on coparenting calendar
+    document.getElementById('shareCheckboxGroup').style.display = isCoparent ? 'none' : 'block';
+    
+    // Display existing events for this date
+    displayExistingEvents(dateStr, calendarType);
+    
+    openModal('eventModal');
+}
+
+function displayExistingEvents(dateStr, calendarType) {
+    const data = getData();
+    if (!data.calendarEvents) data.calendarEvents = { personal: [], coparenting: [] };
+    
+    const events = data.calendarEvents[calendarType].filter(e => e.date === dateStr);
+    const list = document.getElementById('existingEventsList');
+    
+    if (events.length === 0) {
+        list.innerHTML = '';
+        return;
+    }
+    
+    let html = '<h3 style="font-size: 14px; color: var(--clay-dark); margin-bottom: 8px;">Existing Events</h3>';
+    events.forEach(event => {
+        const categoryEmojis = {
+            'general': '📌', 'kids': '👶', 'work': '💼', 'health': '💊',
+            'custody': '🤝', 'activity': '⚽', 'appointment': '📍'
+        };
+        const emoji = categoryEmojis[event.category] || '📌';
+        const sharedBadge = event.sharedFromPersonal ? '<span class="event-badge">↔ Shared</span>' : '';
+        html += `
+            <div class="event-item ${event.sharedFromPersonal ? 'shared' : ''}">
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; font-size: 14px;">${emoji} ${event.title} ${sharedBadge}</div>
+                    ${event.time ? `<div class="task-meta">⏰ ${event.time}</div>` : ''}
+                    ${event.notes ? `<div class="task-meta">📝 ${event.notes}</div>` : ''}
+                </div>
+                <button class="danger small" onclick="deleteCalendarEvent('${event.id}', '${calendarType}')">🗑️</button>
+            </div>
+        `;
+    });
+    list.innerHTML = html;
+}
+
+function addCalendarEvent(event) {
+    event.preventDefault();
+    const data = getData();
+    if (!data.calendarEvents) data.calendarEvents = { personal: [], coparenting: [] };
+    
+    const dateStr = document.getElementById('eventDate').value;
+    const calendarType = document.getElementById('eventCalendarType').value;
+    const shareWithCoparent = document.getElementById('eventShareWithCoparent').checked;
+    
+    const newEvent = {
+        id: Date.now().toString(),
+        date: dateStr,
+        title: document.getElementById('eventTitle').value,
+        time: document.getElementById('eventTime').value,
+        category: document.getElementById('eventCategory').value,
+        notes: document.getElementById('eventNotes').value,
+        createdAt: new Date().toISOString()
+    };
+    
+    // Add to selected calendar
+    data.calendarEvents[calendarType].push(newEvent);
+    
+    // If sharing with coparent, also add to coparenting calendar
+    if (shareWithCoparent && calendarType === 'personal') {
+        const sharedEvent = {
+            ...newEvent,
+            id: Date.now().toString() + '-shared',
+            sharedFromPersonal: true,
+            originalEventId: newEvent.id
+        };
+        data.calendarEvents.coparenting.push(sharedEvent);
+    }
+    
+    saveData(data);
+    closeModal('eventModal');
+    alert(shareWithCoparent ? '✨ Event added to both calendars!' : '✨ Event added!');
+}
+
+function deleteCalendarEvent(eventId, calendarType) {
+    if (!confirm('Delete this event?')) return;
+    const data = getData();
+    if (!data.calendarEvents) data.calendarEvents = { personal: [], coparenting: [] };
+    
+    // Find the event before deleting
+    const event = data.calendarEvents[calendarType].find(e => e.id === eventId);
+    
+    data.calendarEvents[calendarType] = data.calendarEvents[calendarType].filter(e => e.id !== eventId);
+    
+    // If this was a shared event, also remove the shared copy
+    if (event && event.originalEventId) {
+        // This was the shared copy, also delete original
+        data.calendarEvents.personal = data.calendarEvents.personal.filter(e => e.id !== event.originalEventId);
+    } else if (event) {
+        // This was the original, also delete any shared copies
+        data.calendarEvents.coparenting = data.calendarEvents.coparenting.filter(e => e.originalEventId !== eventId);
+    }
+    
+    saveData(data);
+    closeModal('eventModal');
+}
+
+// ============ EXPORT TO ICAL ============
+
+function exportToICal(calendarType) {
+    const data = getData();
+    if (!data.calendarEvents) data.calendarEvents = { personal: [], coparenting: [] };
+    
+    const events = data.calendarEvents[calendarType];
+    if (events.length === 0) {
+        alert('No events to export yet!');
+        return;
+    }
+    
+    const calendarName = calendarType === 'personal' ? 'Personal Calendar' : 'Coparenting Schedule';
+    
+    let ical = 'BEGIN:VCALENDAR\r\n';
+    ical += 'VERSION:2.0\r\n';
+    ical += 'PRODID:-//Single Mom Command Center//EN\r\n';
+    ical += `X-WR-CALNAME:${calendarName}\r\n`;
+    ical += 'CALSCALE:GREGORIAN\r\n';
+    
+    events.forEach(event => {
+        const dateNoDash = event.date.replace(/-/g, '');
+        const timeOnly = event.time ? event.time.replace(':', '') + '00' : '090000';
+        const startDateTime = event.time ? `${dateNoDash}T${timeOnly}` : dateNoDash;
+        const endTime = event.time ? incrementHour(event.time).replace(':', '') + '00' : '100000';
+        const endDateTime = event.time ? `${dateNoDash}T${endTime}` : dateNoDash;
+        
+        ical += 'BEGIN:VEVENT\r\n';
+        ical += `UID:${event.id}@singlemomcommandcenter.local\r\n`;
+        ical += `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z\r\n`;
+        if (event.time) {
+            ical += `DTSTART:${startDateTime}\r\n`;
+            ical += `DTEND:${endDateTime}\r\n`;
+        } else {
+            ical += `DTSTART;VALUE=DATE:${dateNoDash}\r\n`;
+        }
+        ical += `SUMMARY:${event.title.replace(/,/g, '\\,')}\r\n`;
+        if (event.notes) ical += `DESCRIPTION:${event.notes.replace(/,/g, '\\,').replace(/\n/g, '\\n')}\r\n`;
+        ical += 'END:VEVENT\r\n';
+    });
+    
+    ical += 'END:VCALENDAR\r\n';
+    
+    const filename = `${calendarType}-calendar-${new Date().toISOString().split('T')[0]}.ics`;
+    const blob = new Blob([ical], { type: 'text/calendar' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(url);
+    
+    alert(`✅ Calendar exported! File: ${filename}\n\nTo import:\n• Google Calendar: Settings → Import & export → Import\n• Apple iCal: File → Import\n• Outlook: File → Open & Export → Import`);
+}
+
+function incrementHour(timeStr) {
+    const [h, m] = timeStr.split(':').map(Number);
+    return `${String((h + 1) % 24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+// ============ TASKS ============
+
+function addTask(event) {
+    event.preventDefault();
+    const data = getData();
+    const task = {
+        id: Date.now().toString(),
+        name: document.getElementById('taskName').value,
+        category: document.getElementById('taskCategory').value,
+        dueDate: document.getElementById('taskDue').value,
+        completed: false,
+        createdAt: new Date().toISOString()
+    };
+    data.tasks.push(task);
+    saveData(data);
+    document.getElementById('taskName').value = '';
+    document.getElementById('taskCategory').value = '';
+    document.getElementById('taskDue').value = '';
+}
+
+function toggleTask(taskId) {
+    const data = getData();
+    const task = data.tasks.find(t => t.id === taskId);
+    if (task) {
+        task.completed = !task.completed;
+        saveData(data);
+    }
+}
+
+function deleteTask(taskId) {
+    const data = getData();
+    data.tasks = data.tasks.filter(t => t.id !== taskId);
+    saveData(data);
+}
+
+function updateTaskBoard() {
+    const data = getData();
+    const categories = ['Work', 'Kids', 'Household', 'Personal', 'Errands'];
+    let html = '';
+    
+    categories.forEach(cat => {
+        const catTasks = data.tasks.filter(t => t.category === cat);
+        if (catTasks.length > 0) {
+            const icon = { 'Work': '💼', 'Kids': '👶', 'Household': '🏠', 'Personal': '✨', 'Errands': '🛒' }[cat];
+            html += `<h4 style="color: var(--clay-dark); margin-top: 14px; margin-bottom: 10px; font-size: 14px;">${icon} ${cat}</h4>`;
+            catTasks.forEach(task => {
+                html += `
+                    <div class="task-item ${task.completed ? 'completed' : ''}">
+                        <div style="flex: 1;">
+                            <div class="task-text">${task.name}</div>
+                            ${task.dueDate ? `<div class="task-meta">📅 ${new Date(task.dueDate).toLocaleDateString()}</div>` : ''}
+                        </div>
+                        <div class="task-actions">
+                            <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask('${task.id}')">
+                            <button class="danger small" onclick="deleteTask('${task.id}')">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+    });
+    
+    document.getElementById('taskBoard').innerHTML = html || '<div class="empty-state"><div class="empty-state-emoji">✅</div><p>No tasks yet. You\'re all caught up!</p></div>';
+}
+
+// ============ CHILDREN ============
+
+function addChild(event) {
+    event.preventDefault();
+    const data = getData();
+    const child = {
+        id: Date.now().toString(),
+        name: document.getElementById('childName').value,
+        skinTone: selectedChildSkin,
+        age: document.getElementById('childAge').value,
+        school: document.getElementById('childSchool').value,
+        medical: document.getElementById('childMedical').value,
+        birthday: document.getElementById('childBirthday').value
+    };
+    data.children.push(child);
+    saveData(data);
+    closeModal('childModal');
+    
+    document.getElementById('childName').value = '';
+    document.getElementById('childAge').value = '';
+    document.getElementById('childSchool').value = '';
+    document.getElementById('childMedical').value = '';
+    document.getElementById('childBirthday').value = '';
+    selectedChildSkin = '👶🏼';
+    document.querySelectorAll('#childSkinSelector .skin-tone-option').forEach(el => el.classList.remove('selected'));
+    
+    updateExpenseChildOptions();
+}
+
+function deleteChild(childId) {
+    if (confirm('Remove this child from your dashboard?')) {
+        const data = getData();
+        data.children = data.children.filter(c => c.id !== childId);
+        saveData(data);
+    }
+}
+
+function updateChildrenView() {
+    const data = getData();
+    let html = '';
+    if (data.children.length === 0) {
+        html = '<div class="empty-state"><div class="empty-state-emoji">👶</div><p>No children added yet.</p></div>';
+    } else {
+        data.children.forEach(child => {
+            const emoji = child.skinTone || '👶';
+            html += `
+                <div class="child-card" style="flex-direction: column; align-items: flex-start;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; width: 100%;">
+                        <h4 style="margin: 0; color: var(--clay-dark);">${emoji} ${child.name}</h4>
+                        <button class="danger small" onclick="deleteChild('${child.id}')">🗑️</button>
+                    </div>
+                    <div class="child-info" style="width: 100%;">
+                        <div class="child-info-item">
+                            <label>Age</label>
+                            <div>${child.age || 'Not set'}</div>
+                        </div>
+                        <div class="child-info-item">
+                            <label>School</label>
+                            <div>${child.school || 'Not set'}</div>
+                        </div>
+                        <div class="child-info-item">
+                            <label>Birthday</label>
+                            <div>${child.birthday ? new Date(child.birthday).toLocaleDateString() : 'Not set'}</div>
+                        </div>
+                        <div class="child-info-item">
+                            <label>Medical</label>
+                            <div>${child.medical || 'None'}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    document.getElementById('childrenView').innerHTML = html;
+}
+
+function updateExpenseChildOptions() {
+    const data = getData();
+    let html = '<option value="">All children</option>';
+    data.children.forEach(child => {
+        const emoji = child.skinTone || '👶';
+        html += `<option value="${child.id}">${emoji} ${child.name}</option>`;
+    });
+    document.getElementById('expenseChild').innerHTML = html;
+}
+
+// ============ PERSONAL CALENDAR ============
+
+function updateScheduleView() {
+    const monthInput = document.getElementById('monthPicker');
+    if (!monthInput.value) {
+        const today = new Date();
+        monthInput.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+    }
+    
+    const data = getData();
+    if (!data.calendarEvents) data.calendarEvents = { personal: [], coparenting: [] };
+    
+    const [year, month] = monthInput.value.split('-').map(Number);
+    const firstDay = new Date(year, month - 1, 1);
+    const lastDay = new Date(year, month, 0);
+    const daysInMonth = lastDay.getDate();
+    const todayStr = new Date().toISOString().split('T')[0];
+    
+    let html = '<div class="schedule-grid">';
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    dayNames.forEach(day => html += `<div class="day-header">${day}</div>`);
+    
+    for (let i = 0; i < firstDay.getDay(); i++) {
+        html += '<div class="day-cell empty-slot"></div>';
+    }
+    
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayEvents = data.calendarEvents.personal.filter(e => e.date === dateStr);
+        const hasEvents = dayEvents.length > 0;
+        const isToday = dateStr === todayStr;
+        
+        const cellClass = `day-cell ${hasEvents ? 'has-events' : ''} ${isToday ? 'is-today' : ''}`;
+        const eventDots = dayEvents.slice(0, 3).map(() => '<span class="event-dot"></span>').join('');
+        const eventCount = dayEvents.length > 3 ? `<div class="event-count">+${dayEvents.length - 3} more</div>` : (dayEvents.length > 0 ? `<div class="event-count">${dayEvents.length} event${dayEvents.length > 1 ? 's' : ''}</div>` : '');
+        
+        html += `
+            <div class="${cellClass}" onclick="openEventModal('${dateStr}', 'personal')">
+                <div class="day-num">${day}</div>
+                <div>${eventDots}</div>
+                ${eventCount}
+            </div>
+        `;
+    }
+    
+    html += '</div>';
+    document.getElementById('scheduleView').innerHTML = html;
+}
+
+// ============ COPARENTING CALENDAR ============
+
+function updateCoparentingView() {
+    const monthInput = document.getElementById('coparentMonthPicker');
+    if (!monthInput.value) {
+        const today = new Date();
+        monthInput.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+    }
+    
+    const data = getData();
+    if (!data.calendarEvents) data.calendarEvents = { personal: [], coparenting: [] };
+    
+    const [year, month] = monthInput.value.split('-').map(Number);
+    const firstDay = new Date(year, month - 1, 1);
+    const lastDay = new Date(year, month, 0);
+    const daysInMonth = lastDay.getDate();
+    const todayStr = new Date().toISOString().split('T')[0];
+    
+    let calendarHtml = '<div class="schedule-grid">';
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    dayNames.forEach(day => calendarHtml += `<div class="day-header">${day}</div>`);
+    
+    for (let i = 0; i < firstDay.getDay(); i++) {
+        calendarHtml += '<div class="day-cell empty-slot"></div>';
+    }
+    
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayEvents = data.calendarEvents.coparenting.filter(e => e.date === dateStr);
+        const hasEvents = dayEvents.length > 0;
+        const isToday = dateStr === todayStr;
+        
+        const cellClass = `day-cell ${hasEvents ? 'has-coparent' : ''} ${isToday ? 'is-today' : ''}`;
+        const eventDots = dayEvents.slice(0, 3).map(() => '<span class="event-dot" style="background: var(--mustard);"></span>').join('');
+        const eventCount = dayEvents.length > 3 ? `<div class="event-count">+${dayEvents.length - 3} more</div>` : (dayEvents.length > 0 ? `<div class="event-count">${dayEvents.length} event${dayEvents.length > 1 ? 's' : ''}</div>` : '');
+        
+        calendarHtml += `
+            <div class="${cellClass}" onclick="openEventModal('${dateStr}', 'coparenting')">
+                <div class="day-num">${day}</div>
+                <div>${eventDots}</div>
+                ${eventCount}
+            </div>
+        `;
+    }
+    calendarHtml += '</div>';
+    document.getElementById('coparentingSchedule').innerHTML = calendarHtml;
+    
+    const sharedExpenses = data.expenses.filter(e => e.type === 'Child Support' || e.type === 'Shared');
+    let expensesHtml = '';
+    if (sharedExpenses.length === 0) {
+        expensesHtml = '<div class="empty-state" style="padding: 20px;"><div class="empty-state-emoji">💰</div><p>No shared expenses.</p></div>';
+    } else {
+        sharedExpenses.forEach(expense => {
+            const typeEmoji = { 'Child Support': '💸', 'Shared': '🤝' }[expense.type];
+            expensesHtml += `
+                <div class="expense-item">
+                    <div>
+                        <strong>${typeEmoji} ${expense.description}</strong>
+                        <div class="task-meta">📅 ${new Date(expense.date).toLocaleDateString()}</div>
+                    </div>
+                    <div style="font-weight: 700; color: var(--clay-dark);">$${expense.amount.toFixed(2)}</div>
+                </div>
+            `;
+        });
+    }
+    document.getElementById('coparentingExpenses').innerHTML = expensesHtml;
+}
+
+function generateCoparentingLink(event) {
+    event.preventDefault();
+    const passcode = document.getElementById('coparentPasscode').value;
+    const passcodeConfirm = document.getElementById('coparentPasscodeConfirm').value;
+    
+    if (passcode !== passcodeConfirm) {
+        alert('❌ Passcodes do not match!');
+        return;
+    }
+    
+    const data = getData();
+    data.coparenting = {
+        name: document.getElementById('coparentName').value,
+        passcode: passcode,
+        enabled: true
+    };
+    saveData(data);
+    
+    const msg = document.getElementById('coparentMessage');
+    msg.innerHTML = `<strong>✅ Access Created!</strong><br>Share this passcode: <strong>${passcode}</strong>`;
+    msg.style.display = 'block';
+}
+
+// ============ EXPENSES ============
+
+function addExpense(event) {
+    event.preventDefault();
+    const data = getData();
+    const expense = {
+        id: Date.now().toString(),
+        description: document.getElementById('expenseDesc').value,
+        amount: parseFloat(document.getElementById('expenseAmount').value),
+        type: document.getElementById('expenseType').value,
+        date: document.getElementById('expenseDate').value,
+        childId: document.getElementById('expenseChild').value,
+        createdAt: new Date().toISOString()
+    };
+    data.expenses.push(expense);
+    saveData(data);
+    document.getElementById('expenseDesc').value = '';
+    document.getElementById('expenseAmount').value = '';
+    document.getElementById('expenseType').value = '';
+    document.getElementById('expenseDate').value = '';
+    document.getElementById('expenseChild').value = '';
+}
+
+function deleteExpense(expenseId) {
+    const data = getData();
+    data.expenses = data.expenses.filter(e => e.id !== expenseId);
+    saveData(data);
+}
+
+function updateExpensesView() {
+    const data = getData();
+    const childSupport = data.expenses.filter(e => e.type === 'Child Support').reduce((sum, e) => sum + e.amount, 0);
+    const shared = data.expenses.filter(e => e.type === 'Shared').reduce((sum, e) => sum + e.amount, 0);
+    const personal = data.expenses.filter(e => e.type === 'Personal').reduce((sum, e) => sum + e.amount, 0);
+    
+    let summaryHtml = `
+        <div class="stat-box">
+            <div class="label">💸 Child Support</div>
+            <div class="number">$${childSupport.toFixed(2)}</div>
+        </div>
+        <div class="stat-box" style="background: linear-gradient(135deg, var(--mustard) 0%, #C49560 100%);">
+            <div class="label">🤝 Shared</div>
+            <div class="number">$${shared.toFixed(2)}</div>
+        </div>
+        <div class="stat-box" style="background: linear-gradient(135deg, var(--sage) 0%, #8AA078 100%);">
+            <div class="label">✨ Personal</div>
+            <div class="number">$${personal.toFixed(2)}</div>
+        </div>
+    `;
+    document.getElementById('expenseSummary').innerHTML = summaryHtml;
+    
+    let listHtml = '';
+    if (data.expenses.length === 0) {
+        listHtml = '<div class="empty-state"><div class="empty-state-emoji">💰</div><p>No expenses tracked yet.</p></div>';
+    } else {
+        data.expenses.forEach(expense => {
+            const child = data.children.find(c => c.id === expense.childId);
+            const typeEmoji = { 'Child Support': '💸', 'Shared': '🤝', 'Personal': '✨' }[expense.type];
+            const childEmoji = child ? (child.skinTone || '👶') : '';
+            listHtml += `
+                <div class="expense-item">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 14px;">${typeEmoji} ${expense.description}</div>
+                        <div class="task-meta">📅 ${new Date(expense.date).toLocaleDateString()} ${child ? `• ${childEmoji} ${child.name}` : ''}</div>
+                    </div>
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <div style="font-size: 16px; font-weight: 700; color: var(--clay-dark);">$${expense.amount.toFixed(2)}</div>
+                        <button class="danger small" onclick="deleteExpense('${expense.id}')">🗑️</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    document.getElementById('expensesList').innerHTML = listHtml;
+}
+
+// ============ DASHBOARD ============
+
+function updateDashboard() {
+    const data = getData();
+    const today = new Date().toISOString().split('T')[0];
+    const todayTasks = data.tasks.filter(t => t.dueDate === today);
+    const completedToday = todayTasks.filter(t => t.completed).length;
+    
+    let winsHtml = '';
+    if (todayTasks.length === 0) {
+        winsHtml = '<div style="font-size: 13px; color: var(--text-light);">📅 No tasks due today. Breathe! 💜</div>';
+    } else {
+        winsHtml = `
+            <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">
+                ✅ ${completedToday} of ${todayTasks.length} tasks complete
+            </div>
+            ${todayTasks.map(t => `
+                <div class="task-item ${t.completed ? 'completed' : ''}" style="margin-top: 8px;">
+                    <div class="task-text">${t.name}</div>
+                    <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTask('${t.id}')">
+                </div>
+            `).join('')}
+        `;
+    }
+    document.getElementById('dashboardWins').innerHTML = winsHtml;
+    
+    const totalTasks = data.tasks.length;
+    const completedTasks = data.tasks.filter(t => t.completed).length;
+    const totalExpenses = data.expenses.reduce((sum, e) => sum + e.amount, 0);
+    const totalChildren = data.children.length;
+    
+    let statsHtml = `
+        <div class="stat-box">
+            <div class="label">Tasks</div>
+            <div class="number">${completedTasks}/${totalTasks}</div>
+        </div>
+        <div class="stat-box" style="background: linear-gradient(135deg, var(--mustard) 0%, #C49560 100%);">
+            <div class="label">Spent</div>
+            <div class="number">$${totalExpenses.toFixed(2)}</div>
+        </div>
+        <div class="stat-box" style="background: linear-gradient(135deg, var(--sage) 0%, #8AA078 100%);">
+            <div class="label">Children</div>
+            <div class="number">${totalChildren}</div>
+        </div>
+    `;
+    document.getElementById('dashboardStats').innerHTML = statsHtml;
+    
+    document.getElementById('dashboardFamilyEmoji').textContent = data.user.skinTone || '👨‍👩‍👧‍👦';
+    
+    let familyHtml = '';
+    if (data.children.length === 0) {
+        familyHtml = '<div style="font-size: 13px; color: var(--text-light);">👶 Add your children to see them here.</div>';
+    } else {
+        familyHtml = data.children.map(c => {
+            const emoji = c.skinTone || '👶';
+            return `
+                <div style="padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px;">
+                    <strong>${emoji} ${c.name}</strong> ${c.age ? `(${c.age} years)` : ''} 
+                    ${c.birthday ? `• 🎂 ${new Date(c.birthday).toLocaleDateString()}` : ''}
+                </div>
+            `;
+        }).join('');
+    }
+    document.getElementById('dashboardFamily').innerHTML = familyHtml;
+}
+
+// ============ SETTINGS ============
+
+function saveSettings() {
+    const data = getData();
+    data.user.name = document.getElementById('userName').value || 'Mom';
+    data.user.email = document.getElementById('userEmail').value;
+    saveData(data);
+    alert('✅ Settings saved!');
+}
+
+function loadSettings() {
+    const data = getData();
+    document.getElementById('userName').value = data.user.name || '';
+    document.getElementById('userEmail').value = data.user.email || '';
+}
+
+function clearAllData() {
+    localStorage.removeItem(DATA_KEY);
+    alert('✅ All data cleared. Reloading...');
+    location.reload();
+}
+
+// ============ INIT ============
+
+function updateAllViews() {
+    updateDashboard();
+    updateTaskBoard();
+    updateChildrenView();
+    updateExpensesView();
+    updateCoparentingView();
+    updateScheduleView();
+    updateJournalHistory();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    getData();
+    loadSettings();
+    loadMomSkinTone();
+    updateExpenseChildOptions();
+    
+    const today = new Date();
+    const monthValue = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+    document.getElementById('monthPicker').value = monthValue;
+    document.getElementById('coparentMonthPicker').value = monthValue;
+    
+    updateAllViews();
+});
+</script>
+</body>
+</html>
